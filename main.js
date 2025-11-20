@@ -1,4 +1,4 @@
-// main.js - Mini Portfolio interactivity
+// main.js - Mini Portfolio interactivity (actualizado)
 const projects = [
   { id: 1, title: "Landing Page Clean", tags: ["web"], desc: "Landing responsiva para producto." },
   { id: 2, title: "App de Tareas", tags: ["tool","web"], desc: "Pequeña SPA para gestión de tareas." },
@@ -16,6 +16,7 @@ const contactForm = document.getElementById('contactForm');
 const formMsg = document.getElementById('formMsg');
 const sendBtn = document.getElementById('sendBtn');
 const resetBtn = document.getElementById('resetBtn');
+const nameInput = document.getElementById('name');
 
 function renderProjects(filter = 'all') {
   projectsList.innerHTML = '';
@@ -32,7 +33,7 @@ function renderProjects(filter = 'all') {
   });
 }
 
-// Theme toggle (simple: invert background/foreground)
+// Theme toggle (persistido en localStorage)
 let dark = false;
 function applyTheme() {
   if (dark) {
@@ -46,6 +47,7 @@ function applyTheme() {
     document.documentElement.style.setProperty('--muted', '#6b7280');
     themeToggle.textContent = 'Tema oscuro';
   }
+  try { localStorage.setItem('mini_portfolio_dark', JSON.stringify(!!dark)); } catch(e){}
 }
 
 // Contact form basic validation + fake "send"
@@ -61,7 +63,6 @@ contactForm.addEventListener('submit', (e) => {
     return;
   }
 
-  // simple email check
   if (!/^\S+@\S+\.\S+$/.test(email)) {
     formMsg.textContent = 'Introduce un correo válido.';
     formMsg.style.color = 'var(--danger, #fb7185)';
@@ -78,16 +79,23 @@ contactForm.addEventListener('submit', (e) => {
     formMsg.textContent = '¡Mensaje enviado! Gracias, responderé pronto.';
     contactForm.reset();
     sendBtn.disabled = false;
+    // focus back to name for quick follow-ups
+    nameInput.focus();
   }, 900);
 });
 
 resetBtn.addEventListener('click', () => {
   contactForm.reset();
   formMsg.textContent = '';
+  nameInput.focus();
 });
 
-// filter handler
-filterSelect.addEventListener('change', (e) => renderProjects(e.target.value));
+// filter handler (persist last filter)
+filterSelect.addEventListener('change', (e) => {
+  const val = e.target.value;
+  renderProjects(val);
+  try { localStorage.setItem('mini_portfolio_lastFilter', val); } catch(e){}
+});
 
 // theme handler
 themeToggle.addEventListener('click', () => {
@@ -98,6 +106,16 @@ themeToggle.addEventListener('click', () => {
 // fill year
 yearSpan.textContent = new Date().getFullYear();
 
-// initial render
-renderProjects();
+// Restore preferences from localStorage (if any)
+try {
+  const storedDark = JSON.parse(localStorage.getItem('mini_portfolio_dark'));
+  if (typeof storedDark === 'boolean') dark = storedDark;
+  const lastFilter = localStorage.getItem('mini_portfolio_lastFilter');
+  if (lastFilter) {
+    filterSelect.value = lastFilter;
+  }
+} catch(e){ /* ignore */ }
+
+// initial render with restored filter
+renderProjects(filterSelect.value || 'all');
 applyTheme();

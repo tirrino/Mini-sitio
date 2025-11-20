@@ -3,16 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Mini portafolio personal con proyectos, filtro y formulario de contacto.">
   <title>Mini Portafolio — [Tu Nombre]</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
+  <!-- Skip link para accesibilidad -->
+  <a class="skip" href="#main">Saltar al contenido</a>
+
   <header class="site-header">
     <div class="brand">
       <div class="avatar">TN</div>
       <div>
         <h1>Matheiu Restrepo</h1>
-        <p class="tagline">Desarrollador/a web · diseñador/a · creador/a de soluciones simples</p>
+        <p class="tagline">Desarrollador/a web · diseñador/a · soluciones simples</p>
       </div>
     </div>
 
@@ -21,10 +25,10 @@
     </nav>
   </header>
 
-  <main class="container">
+  <main id="main" class="container">
     <section class="intro card">
       <h2>Sobre mí</h2>
-      <p>Soy desarrollador/a con interés en interfaces limpias y experiencias accesibles. Este mini-portfolio muestra algunos proyectos y un formulario de contacto simple.</p>
+      <p>Soy desarrollador/a con interés en interfaces limpias y accesibles. Este mini-portfolio muestra algunos proyectos y un formulario de contacto simple.</p>
     </section>
 
     <section class="projects card">
@@ -32,7 +36,7 @@
         <h2>Proyectos</h2>
         <div class="filters">
           <label for="filter">Filtrar:</label>
-          <select id="filter">
+          <select id="filter" aria-label="Filtrar proyectos">
             <option value="all">Todos</option>
             <option value="web">Web</option>
             <option value="ux">UX</option>
@@ -41,14 +45,14 @@
         </div>
       </div>
 
-      <ul id="projectsList" class="project-list">
+      <ul id="projectsList" class="project-list" aria-live="polite">
         <!-- proyectos renderizados por JS -->
       </ul>
     </section>
 
     <section class="contact card" id="contact">
       <h2>Contacto</h2>
-      <form id="contactForm" novalidate>
+      <form id="contactForm" novalidate aria-describedby="formMsg">
         <label for="name">Nombre</label>
         <input id="name" name="name" type="text" required placeholder="Tu nombre">
 
@@ -68,7 +72,7 @@
   </main>
 
   <footer class="site-footer">
-    <small>© <span id="year"></span> [Tu Nombre] — Mini Portafolio</small>
+    <small>© <span id="year"></span> [Tu Nombre] — Mini Portafolio · <a href="mailto:tu@correo.com">tu@correo.com</a></small>
   </footer>
 
   <script src="./main.js"></script>
