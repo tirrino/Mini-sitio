@@ -1,4 +1,4 @@
-/* styles.css - Mini Portfolio */
+/* styles.css - Mini Portfolio (actualizado) */
 :root{
   --bg:#f6f8fb;
   --card:#ffffff;
@@ -18,7 +18,8 @@ html,body{height:100%;margin:0;background:var(--bg);color:#0f172a}
 .avatar{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
 .tagline{margin:4px 0 0;color:var(--muted)}
 
-.nav button{background:transparent;border:1px solid rgba(15,23,42,0.08);padding:8px 10px;border-radius:8px;cursor:pointer}
+.nav button{background:transparent;border:1px solid rgba(15,23,42,0.08);padding:8px 10px;border-radius:8px;cursor:pointer;transition:transform .12s ease, box-shadow .12s ease}
+.nav button:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(13,20,30,0.06)}
 
 .card{background:var(--card);padding:18px;border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:16px}
 .intro p{margin:8px 0 0;color:var(--muted)}
@@ -27,18 +28,50 @@ html,body{height:100%;margin:0;background:var(--bg);color:#0f172a}
 .filters{display:flex;align-items:center;gap:8px}
 
 .project-list{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.project-item{padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(13,20,30,0.02), rgba(13,20,30,0.01));border:1px solid rgba(13,20,30,0.02)}
+.project-item{
+  padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(13,20,30,0.02), rgba(13,20,30,0.01));
+  border:1px solid rgba(13,20,30,0.02);
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.project-item:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(13,20,30,0.06)}
 .project-item h3{margin:0 0 6px}
 .project-item .meta{font-size:13px;color:var(--muted)}
 
 .contact label{display:block;margin-top:10px;color:var(--muted)}
 input[type="text"], input[type="email"], textarea, select{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e9ef;margin-top:6px;font-size:15px}
 .actions{display:flex;gap:10px;margin-top:12px}
-button#sendBtn{background:var(--accent);color:white;padding:10px 14px;border-radius:8px;border:0;cursor:pointer}
+button#sendBtn{background:var(--accent);color:white;padding:10px 14px;border-radius:8px;border:0;cursor:pointer;transition:transform .08s ease}
+button#sendBtn:hover{transform:translateY(-2px)}
 button#resetBtn{background:transparent;border:1px solid #e6e9ef;padding:10px 14px;border-radius:8px;cursor:pointer}
 .form-msg{margin-top:10px;color:var(--muted);font-size:14px}
 
 .site-footer{padding:12px;text-align:center;color:var(--muted);font-size:13px}
+
+/* Skip link visible on focus */
+.skip{
+  position: absolute;
+  left: -999px;
+  top: 8px;
+  background: #111827;
+  color: #fff;
+  padding:8px 12px;
+  border-radius:6px;
+  z-index:1000;
+}
+.skip:focus{
+  left: 12px;
+  box-shadow:0 8px 24px rgba(2,6,23,0.3);
+}
+
+/* Mejor manejo de focus para navegadores modernos */
+:focus{
+  outline: none;
+}
+:focus-visible{
+  outline: 3px solid rgba(99,102,241,0.18);
+  outline-offset: 2px;
+  border-radius:6px;
+}
 
 /* Responsive */
 @media (max-width:720px){
